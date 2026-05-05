@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functionality Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .test-section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .pass { color: green; }
+        .fail { color: red; }
+        h1 { color: #333; }
+        h2 { color: #666; border-bottom: 2px solid #4f46e5; padding-bottom: 10px; }
+        .result { margin: 10px 0; padding: 10px; background: #f9fafb; border-left: 4px solid #4f46e5; }
+    </style>
+</head>
+<body>
+    <h1>Team Management System - Functionality Test</h1>
+    
+    <div class="test-section">
+        <h2>File Loading Tests</h2>
+        <div id="fileTests"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Application Logic Tests</h2>
+        <div id="logicTests"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Data Persistence Tests</h2>
+        <div id="persistenceTests"></div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Run tests after app initializes
+        setTimeout(() => {
+            runTests();
+        }, 500);
+
+        function runTests() {
+            const fileTests = document.getElementById('fileTests');
+            const logicTests = document.getElementById('logicTests');
+            const persistenceTests = document.getElementById('persistenceTests');
+
+            // File loading tests
+            fileTests.innerHTML = `
+                <div class="result"><strong>CSS Loaded:</strong> ${document.styleSheets.length > 0 ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                <div class="result"><strong>App.js Loaded:</strong> ${typeof app !== 'undefined' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                <div class="result"><strong>App Class Exists:</strong> ${typeof TeamManagementApp !== 'undefined' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+            `;
+
+            // Application logic tests
+            if (typeof app !== 'undefined') {
+                logicTests.innerHTML = `
+                    <div class="result"><strong>Data Structure:</strong> ${app.data && app.data.feedback && app.data.coaching && app.data.todo && app.data.newTasks ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>Feedback Count:</strong> ${app.data.feedback.length} items <span class="pass">✓</span></div>
+                    <div class="result"><strong>Coaching Count:</strong> ${app.data.coaching.length} items <span class="pass">✓</span></div>
+                    <div class="result"><strong>To-Do Count:</strong> ${app.data.todo.length} items <span class="pass">✓</span></div>
+                    <div class="result"><strong>New Tasks Count:</strong> ${app.data.newTasks.length} items <span class="pass">✓</span></div>
+                    <div class="result"><strong>Sample Data Loaded:</strong> ${app.data.feedback.length > 0 ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>generateId Function:</strong> ${typeof app.generateId === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>saveData Function:</strong> ${typeof app.saveData === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>renderDashboard Function:</strong> ${typeof app.renderDashboard === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>switchView Function:</strong> ${typeof app.switchView === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>openModal Function:</strong> ${typeof app.openModal === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>saveItem Function:</strong> ${typeof app.saveItem === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>editItem Function:</strong> ${typeof app.editItem === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>deleteItem Function:</strong> ${typeof app.deleteItem === 'function' ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                `;
+
+                // Data persistence test
+                const testData = { test: true, timestamp: Date.now() };
+                localStorage.setItem('testData', JSON.stringify(testData));
+                const retrievedData = JSON.parse(localStorage.getItem('testData'));
+                const persistPass = retrievedData && retrievedData.test === true;
+
+                // Test actual data persistence
+                const savedDataExists = localStorage.getItem('teamManagementData') !== null;
+
+                persistenceTests.innerHTML = `
+                    <div class="result"><strong>localStorage Available:</strong> <span class="pass">✓ PASS</span></div>
+                    <div class="result"><strong>Write/Read Test:</strong> ${persistPass ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>App Data Saved:</strong> ${savedDataExists ? '<span class="pass">✓ PASS</span>' : '<span class="fail">✗ FAIL</span>'}</div>
+                    <div class="result"><strong>Total Items in Storage:</strong> ${savedDataExists ? JSON.parse(localStorage.getItem('teamManagementData')).feedback.length + JSON.parse(localStorage.getItem('teamManagementData')).coaching.length + JSON.parse(localStorage.getItem('teamManagementData')).todo.length + JSON.parse(localStorage.getItem('teamManagementData')).newTasks.length : 0} items</div>
+                `;
+            } else {
+                logicTests.innerHTML = '<div class="result"><span class="fail">✗ App not loaded!</span></div>';
+                persistenceTests.innerHTML = '<div class="result"><span class="fail">✗ Cannot test without app</span></div>';
+            }
+        }
+    </script>
+</body>
+</html>

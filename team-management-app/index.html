@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎯 TeamHub</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="dashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="feedback">
+                    <span class="icon">💬</span>
+                    <span>Feedback Tracking</span>
+                </button>
+                <button class="nav-item" data-view="coaching">
+                    <span class="icon">🎓</span>
+                    <span>Coaching Tracking</span>
+                </button>
+                <button class="nav-item" data-view="todo">
+                    <span class="icon">✅</span>
+                    <span>To-Do Lists</span>
+                </button>
+                <button class="nav-item" data-view="newtasks">
+                    <span class="icon">📋</span>
+                    <span>New Tasks</span>
+                </button>
+            </nav>
+            <div class="team-selector">
+                <label>Select Team:</label>
+                <select id="teamSelect">
+                    <option value="all">All Teams</option>
+                    <option value="us">US Team</option>
+                    <option value="eu">EU Team</option>
+                    <option value="asia">Asia Team</option>
+                    <option value="latam">LATAM Team</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="addNewBtn">+ Add New</button>
+                    <div class="user-profile">
+                        <span class="avatar">👤</span>
+                        <span>Team Leader</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div class="view active" id="dashboardView">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-info">
+                            <h3 id="totalFeedback">0</h3>
+                            <p>Feedback Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎓</div>
+                        <div class="stat-info">
+                            <h3 id="totalCoaching">0</h3>
+                            <p>Coaching Sessions</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3 id="totalTodo">0</h3>
+                            <p>To-Do Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <h3 id="totalNewTasks">0</h3>
+                            <p>New Tasks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-card">
+                        <h3>🔥 High Priority Items</h3>
+                        <div id="highPriorityList" class="priority-list"></div>
+                    </div>
+                    <div class="section-card">
+                        <h3>⏰ Upcoming Deadlines</h3>
+                        <div id="upcomingDeadlines" class="deadline-list"></div>
+                    </div>
+                    <div class="section-card">
+                        <h3>📈 Recent Activity</h3>
+                        <div id="recentActivity" class="activity-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Tracking View -->
+            <div class="view" id="feedbackView">
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <select id="feedbackPriorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <select id="feedbackStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <input type="text" id="feedbackSearch" placeholder="Search feedback..." class="search-input">
+                </div>
+                <div id="feedbackList" class="item-grid"></div>
+            </div>
+
+            <!-- Coaching Tracking View -->
+            <div class="view" id="coachingView">
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <select id="coachingPriorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <select id="coachingStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <input type="text" id="coachingSearch" placeholder="Search coaching..." class="search-input">
+                </div>
+                <div id="coachingList" class="item-grid"></div>
+            </div>
+
+            <!-- To-Do List View -->
+            <div class="view" id="todoView">
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <select id="todoPriorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <select id="todoStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <input type="text" id="todoSearch" placeholder="Search to-do items..." class="search-input">
+                </div>
+                <div id="todoList" class="item-grid"></div>
+            </div>
+
+            <!-- New Tasks View -->
+            <div class="view" id="newTasksView">
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <select id="newTaskPriorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <select id="newTaskStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="new">New</option>
+                            <option value="assigned">Assigned</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <input type="text" id="newTaskSearch" placeholder="Search tasks..." class="search-input">
+                </div>
+                <div id="newTaskList" class="item-grid"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for adding/editing items -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Item</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="itemForm">
+                <input type="hidden" id="itemId">
+                <input type="hidden" id="itemType">
+                
+                <div class="form-group">
+                    <label for="itemTitle">Title *</label>
+                    <input type="text" id="itemTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" rows="4"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemPriority">Priority *</label>
+                        <select id="itemPriority" required>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemRating">Rating (1-5)</label>
+                        <select id="itemRating">
+                            <option value="1">1 ⭐</option>
+                            <option value="2">2 ⭐⭐</option>
+                            <option value="3">3 ⭐⭐⭐</option>
+                            <option value="4">4 ⭐⭐⭐⭐</option>
+                            <option value="5">5 ⭐⭐⭐⭐⭐</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemTeam">Team *</label>
+                        <select id="itemTeam" required>
+                            <option value="us">US Team</option>
+                            <option value="eu">EU Team</option>
+                            <option value="asia">Asia Team</option>
+                            <option value="latam">LATAM Team</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemAssignee">Assignee</label>
+                        <input type="text" id="itemAssignee">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemDueDate">Due Date</label>
+                        <input type="date" id="itemDueDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemStatus">Status</label>
+                        <select id="itemStatus">
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="coachingFields" style="display: none;">
+                    <label for="coachingDate">Session Date</label>
+                    <input type="datetime-local" id="coachingDate">
+                </div>
+                
+                <div class="form-group" id="feedbackFields" style="display: none;">
+                    <label for="feedbackType">Feedback Type</label>
+                    <select id="feedbackType">
+                        <option value="positive">Positive</option>
+                        <option value="constructive">Constructive</option>
+                        <option value="improvement">Improvement Needed</option>
+                        <option value="critical">Critical Issue</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
